@@ -60,17 +60,19 @@ footer a{color:#ffd9a0;font-weight:700;text-decoration:none}
 #detail.open{display:block}
 .back{position:sticky;top:0;z-index:5;padding:12px 18px;font-size:16px;font-weight:800;border-radius:999px;border:1px solid var(--line);background:rgba(20,22,55,.7);color:var(--txt);cursor:pointer;backdrop-filter:blur(20px)}
 .stage{perspective:1200px;display:flex;justify-content:center;padding:26px 0 8px;touch-action:none}
-.flip{position:relative;width:min(320px,82vw);aspect-ratio:240/337;transform-style:preserve-3d;cursor:grab;will-change:transform}
-.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.flip{position:relative;width:min(320px,82vw);aspect-ratio:240/337;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;cursor:grab;will-change:transform}
+.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(1px);box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.face.frontface{z-index:2;visibility:visible}
+.face.backface{z-index:1;visibility:hidden}
 .face img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.04) contrast(1.025)}
 .face::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.38)}
-.face.backface{transform:rotateY(180deg)}
-.holo{position:absolute;inset:-2%;pointer-events:none;mix-blend-mode:soft-light;opacity:var(--holo-opacity,.08);transition:opacity .25s ease;
+.face.backface{transform:rotateY(180deg) translateZ(1px)}
+.holo{position:absolute;inset:-2%;pointer-events:none;mix-blend-mode:soft-light;opacity:var(--holo-opacity,.045);transition:opacity .25s ease;
 background:
 repeating-linear-gradient(112deg,rgba(255,255,255,.10) 0 1px,transparent 1px 5px),
-linear-gradient(112deg,transparent 30%,rgba(125,211,252,.34) 42%,rgba(255,255,255,.52) 49%,rgba(244,114,182,.30) 56%,rgba(253,224,71,.24) 62%,transparent 74%);
+linear-gradient(112deg,transparent 30%,rgba(125,211,252,.18) 42%,rgba(255,255,255,.28) 49%,rgba(244,114,182,.16) 56%,rgba(253,224,71,.13) 62%,transparent 74%);
 background-size:100% 100%,240% 240%;background-position:0 0,var(--hx,50%) var(--hy,50%)}
-.glare{position:absolute;inset:0;pointer-events:none;opacity:var(--glare-opacity,.16);transition:opacity .25s ease;background:radial-gradient(300px 210px at var(--gx,50%) var(--gy,40%),rgba(255,255,255,.34),rgba(255,255,255,.08) 38%,transparent 68%);mix-blend-mode:screen}
+.glare{position:absolute;inset:0;pointer-events:none;opacity:var(--glare-opacity,.07);transition:opacity .25s ease;background:radial-gradient(300px 210px at var(--gx,50%) var(--gy,40%),rgba(255,255,255,.18),rgba(255,255,255,.04) 38%,transparent 68%);mix-blend-mode:screen}
 .hint{text-align:center;color:var(--mut);font-size:13px;margin:8px 0 0}
 .panel{max-width:560px;margin:18px auto 0;padding:20px;border-radius:24px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .panel h2{margin:0 0 4px;font-size:24px}
@@ -122,8 +124,8 @@ background-size:100% 100%,240% 240%;background-position:0 0,var(--hx,50%) var(--
 <div id="detail" role="dialog" aria-modal="true">
   <button class="back" id="back">← Atrás</button>
   <div class="stage"><div class="flip" id="flip">
-    <div class="face"><img id="dimg" alt="Carta Kayou"><div class="holo"></div><div class="glare"></div></div>
-    <div class="face backface"><img id="dback" src="card-back.jpg" alt="Reverso de la carta Kayou"><div class="holo"></div><div class="glare"></div></div>
+    <div class="face frontface" id="frontface"><img id="dimg" alt="Carta Kayou" decoding="async" fetchpriority="high"><div class="holo"></div><div class="glare"></div></div>
+    <div class="face backface" id="backface"><img id="dback" src="card-back.jpg" alt="Reverso de la carta Kayou" decoding="async"><div class="holo"></div><div class="glare"></div></div>
   </div></div>
   <p class="hint">Arrastra la carta suavecito para darle vuelta en 3D ✨</p>
   <div class="panel" id="panel"></div>
@@ -137,7 +139,8 @@ const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,
 const money=c=>c==null?'—':'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const priceOf=c=>prices[c.card_number]?.price_avg_cents??null;
 const hdFront=c=>{const u=c?.image_front_url||c?.image_thumb_url||'';return u.replace(/-thumb(-v\d+)?(?=\.)/,'-front$1').replace(/_thumb(?=\.)/,'')};
-const hdBack=c=>{const u=c?.image_back_url||'';if(u)return u;const f=hdFront(c);return /-front(-v\d+)?\./.test(f)?f.replace(/-front(-v\d+)?(?=\.)/,'-back'):'card-back.jpg'};
+/* Reverso siempre local y limpio: las fotos de reverso de la API traen fondo de tela/escamas. */
+const hdBack=()=>'card-back.jpg';
 let coll={}; try{coll=JSON.parse(localStorage.getItem('tcg-kayou-coll')||'{}')}catch(e){coll={}}
 const saveColl=()=>localStorage.setItem('tcg-kayou-coll',JSON.stringify(coll));
 
@@ -212,15 +215,22 @@ $('#tab-coll').onclick=()=>{view='coll';tabs();render();scrollTo({top:0,behavior
 
 /* Detalle + giro 3D con el dedo */
 let rotY=0,rotX=0,velY=0,dragging=false,lastX=0,lastY=0,moved=0,raf=null,current=null;
-const flip=$('#flip');
+const flip=$('#flip'),frontFace=$('#frontface'),backFace=$('#backface');
 function applyFlip(){
   flip.style.transform=`rotateX(${rotX}deg) rotateY(${rotY}deg)`;
   const a=((rotY%360)+360)%360, hx=50+Math.sin(rotY*Math.PI/180)*55, hy=50-rotX*2.2;
   flip.style.setProperty('--hx',hx+'%');flip.style.setProperty('--hy',hy+'%');
   flip.style.setProperty('--gx',hx+'%');flip.style.setProperty('--gy',Math.max(5,Math.min(95,hy))+'%');
   const tilt=Math.min(1,Math.abs(Math.sin(rotY*Math.PI/180))*.75+Math.abs(rotX)/70);
-  flip.style.setProperty('--holo-opacity',(0.07+tilt*0.20).toFixed(3));
-  flip.style.setProperty('--glare-opacity',(0.10+tilt*0.16).toFixed(3));
+  flip.style.setProperty('--holo-opacity',(0.035+tilt*0.10).toFixed(3));
+  flip.style.setProperty('--glare-opacity',(0.05+tilt*0.09).toFixed(3));
+  /* Respaldo para navegadores que ignoran backface-visibility con capas mezcladas:
+     solo se pinta la cara que mira al usuario; nunca el reverso espejado sobre el frente. */
+  const facingFront=Math.cos(rotY*Math.PI/180)>=0;
+  frontFace.style.visibility=facingFront?'visible':'hidden';
+  backFace.style.visibility=facingFront?'hidden':'visible';
+  frontFace.style.zIndex=facingFront?'2':'1';
+  backFace.style.zIndex=facingFront?'1':'2';
 }
 function settle(){
   cancelAnimationFrame(raf);
@@ -254,7 +264,6 @@ function openDetail(c){
   fetch(API+'/cards/'+encodeURIComponent(c.card_number)).then(r=>r.ok?r.json():null).then(d=>{
     if(!d||current!==c)return;
     if(d.image_front_url){dimg.onerror=()=>{dimg.onerror=null;dimg.src=c.image_thumb_url||''};dimg.src=d.image_front_url}
-    if(d.image_back_url){dback.onerror=()=>{dback.onerror=null;dback.src='card-back.jpg'};dback.src=d.image_back_url}
   }).catch(()=>{});
   const p=prices[c.card_number];
   const set=sets.find(s=>s.id===c.set_id);
