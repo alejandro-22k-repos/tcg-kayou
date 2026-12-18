@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alejandro-22k-repos.github.io/tcg-kayou/sitemap.xml

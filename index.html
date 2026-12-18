@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TCG Kayou — Precios y catálogo de cartas Naruto Kayou</title>
+<meta name="description" content="TCG Kayou: busca todas las cartas Kayou de Naruto por nombre o código, mira su precio real de mercado, gira la carta en 3D con efecto holográfico y guarda tu colección. Creado por Alejandro Ramos.">
+<meta name="keywords" content="TCG Kayou, cartas Naruto Kayou, precios Kayou, Naruto cards price, NRSA01, NREA01, colección Naruto">
+<meta name="author" content="Alejandro Ramos">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://alejandro-22k-repos.github.io/tcg-kayou/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TCG Kayou — Cartas Naruto Kayou: precios y catálogo">
+<meta property="og:description" content="Busca por nombre o código entre más de 1.200 cartas Kayou de Naruto, con precio real, carta 3D holográfica y tu colección.">
+<meta property="og:url" content="https://alejandro-22k-repos.github.io/tcg-kayou/">
+<meta property="og:image" content="https://alejandro-22k-repos.github.io/tcg-kayou/card-back.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1026">
+<link rel="icon" href="card-back.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"TCG Kayou","url":"https://alejandro-22k-repos.github.io/tcg-kayou/","author":{"@type":"Person","name":"Alejandro Ramos"},"dateCreated":"2026-12-18","inLanguage":"es","description":"Catálogo y precios reales de cartas Kayou de Naruto, con carta 3D holográfica y colección personal."}
+</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--glass:rgba(255,255,255,.10);--glass2:rgba(255,255,255,.16);--line:rgba(255,255,255,.28);--txt:#f5f7ff;--mut:#b9c2e8;--acc:#ffb03a;--acc2:#ff6a3d}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--txt);min-height:100vh;
+background:radial-gradient(900px 600px at 15% -10%,#3b2a7a 0,transparent 60%),radial-gradient(800px 600px at 110% 10%,#7a2a4d 0,transparent 55%),radial-gradient(700px 700px at 50% 115%,#14406e 0,transparent 60%),linear-gradient(160deg,#0b1026,#141038 55%,#0a1a33);background-attachment:fixed}
+header{position:sticky;top:0;z-index:30;padding:14px 16px 10px;backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);background:linear-gradient(180deg,rgba(20,22,55,.72),rgba(20,22,55,.45));border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:30px;letter-spacing:.5px;background:linear-gradient(90deg,#fff,#ffd9a0 45%,#ff9a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:13px;margin:2px 0 12px}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-width:0;font-size:17px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--glass);color:var(--txt);outline:none;backdrop-filter:blur(20px)}
+.search input::placeholder{color:var(--mut)}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,176,58,.25)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--txt);font-size:14px;cursor:pointer;backdrop-filter:blur(16px)}
+.chip.on{background:linear-gradient(145deg,rgba(255,176,58,.9),rgba(255,106,61,.85));color:#241200;font-weight:700;border-color:transparent}
+main{padding:14px 14px 110px;max-width:980px;margin:0 auto}
+.count{color:var(--mut);font-size:14px;margin:6px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:10px;cursor:pointer;backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.35);transition:transform .18s}
+.card:active{transform:scale(.97)}
+.card img{width:100%;aspect-ratio:240/337;object-fit:cover;border-radius:12px;display:block;background:rgba(255,255,255,.06)}
+.card .nm{font-weight:700;font-size:15px;margin:9px 2px 2px;line-height:1.2}
+.card .cd{color:var(--mut);font-size:12px;margin:0 2px}
+.card .pr{color:var(--acc);font-weight:800;font-size:16px;margin:6px 2px 2px}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(255,176,58,.2);color:#ffd9a0;border:1px solid rgba(255,176,58,.45);margin:4px 2px 0}
+.more{display:block;margin:22px auto 0;padding:14px 26px;font-size:16px;font-weight:700;border-radius:999px;border:1px solid var(--line);background:var(--glass2);color:var(--txt);cursor:pointer;backdrop-filter:blur(18px)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;padding:8px;border-radius:24px;border:1px solid var(--line);background:rgba(18,20,50,.62);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+nav button{flex:1;padding:13px 6px;font-size:16px;font-weight:700;border:0;border-radius:17px;background:transparent;color:var(--mut);cursor:pointer}
+nav button.on{background:linear-gradient(145deg,rgba(255,176,58,.95),rgba(255,106,61,.9));color:#241200}
+footer{margin:34px 2px 0;padding:20px;border-radius:22px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(22px);text-align:center;color:var(--mut);font-size:14px;line-height:1.55}
+footer a{color:#ffd9a0;font-weight:700;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;margin:8px 4px 0;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass2);color:var(--txt)!important;font-weight:700}
+.btn.pay{background:linear-gradient(145deg,rgba(0,140,255,.9),rgba(0,90,210,.85))}
+#detail{position:fixed;inset:0;z-index:50;overflow-y:auto;padding:16px 16px 60px;background:rgba(8,10,30,.55);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);display:none}
+#detail.open{display:block}
+.back{position:sticky;top:0;z-index:5;padding:12px 18px;font-size:16px;font-weight:800;border-radius:999px;border:1px solid var(--line);background:rgba(20,22,55,.7);color:var(--txt);cursor:pointer;backdrop-filter:blur(20px)}
+.stage{perspective:1200px;display:flex;justify-content:center;padding:26px 0 8px;touch-action:none}
+.flip{position:relative;width:min(320px,82vw);aspect-ratio:240/337;transform-style:preserve-3d;cursor:grab;will-change:transform}
+.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face.backface{transform:rotateY(180deg)}
+.holo{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;
+background:repeating-linear-gradient(115deg,rgba(255,0,128,.35) 0 6%,rgba(255,180,0,.35) 12%,rgba(0,255,170,.35) 20%,rgba(0,140,255,.35) 28%,rgba(160,0,255,.35) 36%,rgba(255,0,128,.35) 44%);
+background-size:220% 220%;background-position:var(--hx,50%) var(--hy,50%);filter:saturate(1.6)}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 300px at var(--gx,50%) var(--gy,40%),rgba(255,255,255,.5),transparent 60%);mix-blend-mode:overlay}
+.hint{text-align:center;color:var(--mut);font-size:13px;margin:8px 0 0}
+.panel{max-width:560px;margin:18px auto 0;padding:20px;border-radius:24px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.panel h2{margin:0 0 4px;font-size:24px}
+.big{font-size:32px;font-weight:900;color:var(--acc);margin:12px 0 2px}
+.src{color:var(--mut);font-size:13px;line-height:1.5}
+.bars{margin:16px 0 4px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px;color:var(--mut)}
+.bar span{width:86px;flex:0 0 auto}
+.bar i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--acc2),var(--acc));min-width:4px}
+.bar b{color:var(--txt)}
+.add{width:100%;margin-top:16px;padding:16px;font-size:17px;font-weight:800;border:0;border-radius:18px;background:linear-gradient(145deg,#ffb03a,#ff6a3d);color:#241200;cursor:pointer}
+.add.ghost{background:var(--glass2);color:var(--txt);border:1px solid var(--line)}
+.total{font-size:20px;font-weight:800;margin:4px 2px 14px}
+.total small{color:var(--mut);font-weight:600;font-size:14px}
+.empty{text-align:center;color:var(--mut);padding:44px 16px;font-size:16px;line-height:1.6}
+.qty{display:flex;gap:8px;align-items:center;margin-top:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--glass2);color:var(--txt);font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>TCG Kayou</h1>
+  <p class="sub">Todas las cartas Kayou de Naruto: busca, mira el precio real y guarda tu colección.</p>
+  <div class="search"><input id="q" type="search" placeholder="Busca: Naruto, Kakashi o un código…" autocomplete="off"></div>
+  <div class="chips" id="sets"></div>
+  <div class="chips" id="sorts">
+    <button class="chip on" data-sort="set">Por expansión</button>
+    <button class="chip" data-sort="price-desc">Más cara primero</button>
+    <button class="chip" data-sort="price-asc">Más barata primero</button>
+    <button class="chip" data-sort="rarity">Más rara primero</button>
+  </div>
+</header>
+<main>
+  <p class="count" id="count">Cargando cartas…</p>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more" hidden>Ver más cartas</button>
+  <footer>
+    <p>¿No encuentras una carta o quieres preguntar algo?<br>Escríbeme a mi Instagram <a href="https://www.instagram.com/estrada_ramos_22/" target="_blank" rel="noopener">@estrada_ramos_22</a></p>
+    <p><a class="btn pay" href="https://www.paypal.com/qrcodes/p2pqrc/QC5YVXXGSTD8J" target="_blank" rel="noopener">Apóyame con PayPal</a>
+    <a class="btn" href="https://www.instagram.com/estrada_ramos_22/" target="_blank" rel="noopener">Instagram</a></p>
+    <p>Precios reales de ventas recientes, fuente NarutoDB (base de fans, no oficial), con fecha en cada carta.<br>
+    <b>Creado por Alejandro Ramos · 18 de diciembre de 2026</b></p>
+  </footer>
+</main>
+<nav>
+  <button id="tab-search" class="on">Buscar</button>
+  <button id="tab-coll">Mi colección</button>
+</nav>
+<div id="detail" role="dialog" aria-modal="true">
+  <button class="back" id="back">← Atrás</button>
+  <div class="stage"><div class="flip" id="flip">
+    <div class="face"><img id="dimg" alt="Carta Kayou"><div class="holo"></div><div class="glare"></div></div>
+    <div class="face backface"><img src="card-back.jpg" alt="Reverso de la carta Kayou"><div class="holo"></div><div class="glare"></div></div>
+  </div></div>
+  <p class="hint">Arrastra la carta suavecito para darle vuelta en 3D ✨</p>
+  <div class="panel" id="panel"></div>
+</div>
+<script>
+const API='https://api.narutodb.com/api';
+const $=s=>document.querySelector(s);
+let cards=[],prices={},sets=[],view='search',setFilter='ALL',sortMode='set',shown=48,eurRate=null,eurDate='';
+const RARITY={'SE':100,'◇SE':99,'BP':95,'◇BP':94,'CR':90,'◇CR':89,'MR':85,'◇MR':84,'◇PR':80,'PR':78,'PTR':75,'PU':70,'UR':65,'SSR':60,'SR':50,'R':40,'UC':30,'C':20};
+const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const money=c=>c==null?'—':'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const priceOf=c=>prices[c.card_number]?.price_avg_cents??null;
+let coll={}; try{coll=JSON.parse(localStorage.getItem('tcg-kayou-coll')||'{}')}catch(e){coll={}}
+const saveColl=()=>localStorage.setItem('tcg-kayou-coll',JSON.stringify(coll));
+
+async function load(){
+  try{
+    const [s,p]=await Promise.all([fetch(API+'/sets').then(r=>r.json()),fetch(API+'/prices').then(r=>r.json())]);
+    sets=s; p.forEach(x=>prices[x.card_number]=x);
+    const lists=await Promise.all([...s.map(x=>fetch(API+'/sets/'+x.id+'/cards').then(r=>r.json())),fetch(API+'/promos').then(r=>r.json())]);
+    const seen=new Set(); cards=[];
+    lists.flat().forEach(c=>{if(!seen.has(c.card_number)){seen.add(c.card_number);cards.push(c)}});
+    buildSets(); render();
+  }catch(e){$('#count').textContent='No se pudieron cargar las cartas. Revisa tu internet y recarga.'}
+  fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR').then(r=>r.json()).then(d=>{eurRate=d.rates.EUR;eurDate=d.date;if(view==='coll')render()}).catch(()=>{});
+}
+function buildSets(){
+  const el=$('#sets'); el.innerHTML='';
+  const mk=(id,label)=>{const b=document.createElement('button');b.className='chip'+(setFilter===id?' on':'');b.textContent=label;b.onclick=()=>{setFilter=id;shown=48;buildSets();render()};el.appendChild(b)};
+  mk('ALL','Todas ('+cards.length.toLocaleString()+')');
+  sets.forEach(s=>mk(s.id,s.id+' · '+s.name));
+  mk('PROMO','Promos');
+}
+function filtered(){
+  const q=norm($('#q').value.trim());
+  let list=cards.filter(c=>{
+    if(setFilter==='PROMO'&&!c.is_promo)return false;
+    if(setFilter!=='ALL'&&setFilter!=='PROMO'&&c.set_id!==setFilter)return false;
+    if(!q)return true;
+    return norm(c.character_name).includes(q)||norm(c.card_number).includes(q)||norm(c.rarity_code).includes(q)||norm(c.set_id).includes(q);
+  });
+  if(sortMode==='price-desc')list.sort((a,b)=>(priceOf(b)??-1)-(priceOf(a)??-1));
+  else if(sortMode==='price-asc')list.sort((a,b)=>(priceOf(a)??1e12)-(priceOf(b)??1e12));
+  else if(sortMode==='rarity')list.sort((a,b)=>((RARITY[b.rarity_code]||0)-(RARITY[a.rarity_code]||0))||((priceOf(b)??0)-(priceOf(a)??0)));
+  return list;
+}
+function cardEl(c){
+  const d=document.createElement('div');d.className='card';
+  const p=priceOf(c);
+  d.innerHTML=`<img loading="lazy" src="${c.image_thumb_url||''}" alt="${c.character_name} ${c.card_number}">
+    <p class="nm">${c.character_name||''}</p><p class="cd">${c.card_number}</p>
+    <span class="badge">${c.rarity_code||''}</span>
+    <p class="pr">${p!=null?money(p):'Sin precio aún'}</p>`;
+  d.onclick=()=>openDetail(c);
+  return d;
+}
+function render(){
+  const grid=$('#grid');grid.innerHTML='';
+  if(view==='coll'){
+    const mine=Object.keys(coll).map(code=>cards.find(c=>c.card_number===code)).filter(Boolean);
+    const total=mine.reduce((t,c)=>t+(priceOf(c)||0)*(coll[c.card_number]||0),0);
+    $('#count').innerHTML=mine.length?`<span class="total">Tu colección: ${money(total)}${eurRate?' <small>≈ €'+(total/100*eurRate).toFixed(2)+' (cambio '+eurDate+')</small>':''}</span>`:'';
+    if(!mine.length){grid.innerHTML='<div class="empty">Tu colección está vacía.<br>Busca una carta y toca «Agregar a mi colección».<br>Se guarda en este celular, sin cuenta.</div>';$('#more').hidden=true;return}
+    mine.sort((a,b)=>(priceOf(b)||0)-(priceOf(a)||0)).forEach(c=>{
+      const el=cardEl(c);const q=document.createElement('div');q.className='qty';
+      q.innerHTML=`<button aria-label="Quitar una">−</button><b>x${coll[c.card_number]}</b><button aria-label="Agregar una">+</button>`;
+      q.children[0].onclick=e=>{e.stopPropagation();coll[c.card_number]--;if(coll[c.card_number]<=0)delete coll[c.card_number];saveColl();render()};
+      q.children[2].onclick=e=>{e.stopPropagation();coll[c.card_number]++;saveColl();render()};
+      el.appendChild(q);grid.appendChild(el);
+    });
+    $('#more').hidden=true;return;
+  }
+  const list=filtered();
+  $('#count').textContent=list.length.toLocaleString()+' cartas'+($('#q').value.trim()?' para «'+$('#q').value.trim()+'»':'');
+  list.slice(0,shown).forEach(c=>grid.appendChild(cardEl(c)));
+  $('#more').hidden=shown>=list.length;
+}
+$('#q').addEventListener('input',()=>{shown=48;view='search';tabs();render()});
+$('#more').onclick=()=>{shown+=48;render()};
+document.querySelectorAll('#sorts .chip').forEach(b=>b.onclick=()=>{sortMode=b.dataset.sort;shown=48;document.querySelectorAll('#sorts .chip').forEach(x=>x.classList.toggle('on',x===b));render()});
+function tabs(){$('#tab-search').classList.toggle('on',view==='search');$('#tab-coll').classList.toggle('on',view==='coll')}
+$('#tab-search').onclick=()=>{view='search';tabs();render();scrollTo({top:0,behavior:'smooth'})};
+$('#tab-coll').onclick=()=>{view='coll';tabs();render();scrollTo({top:0,behavior:'smooth'})};
+
+/* Detalle + giro 3D con el dedo */
+let rotY=0,rotX=0,velY=0,dragging=false,lastX=0,lastY=0,moved=0,raf=null,current=null;
+const flip=$('#flip');
+function applyFlip(){
+  flip.style.transform=`rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+  const a=((rotY%360)+360)%360, hx=50+Math.sin(rotY*Math.PI/180)*55, hy=50-rotX*2.2;
+  flip.style.setProperty('--hx',hx+'%');flip.style.setProperty('--hy',hy+'%');
+  flip.style.setProperty('--gx',hx+'%');flip.style.setProperty('--gy',Math.max(5,Math.min(95,hy))+'%');
+}
+function settle(){
+  cancelAnimationFrame(raf);
+  const step=()=>{
+    if(dragging)return;
+    rotY+=velY;velY*=0.94;rotX*=0.92;
+    if(Math.abs(velY)<0.35){const target=Math.round(rotY/180)*180;rotY+=(target-rotY)*0.12;if(Math.abs(target-rotY)<0.2){rotY=target;applyFlip();return}}
+    applyFlip();raf=requestAnimationFrame(step);
+  };raf=requestAnimationFrame(step);
+}
+flip.addEventListener('pointerdown',e=>{dragging=true;moved=0;lastX=e.clientX;lastY=e.clientY;velY=0;flip.setPointerCapture(e.pointerId);cancelAnimationFrame(raf)});
+flip.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+  rotY+=dx*0.55;rotX=Math.max(-28,Math.min(28,rotX-dy*0.35));velY=dx*0.55;applyFlip();
+});
+flip.addEventListener('pointerup',()=>{
+  dragging=false;
+  if(moved<6){const target=(Math.round(rotY/180)+1)*180;const anim=()=>{rotY+=(target-rotY)*0.14;rotX*=0.9;applyFlip();if(Math.abs(target-rotY)>0.3)requestAnimationFrame(anim);else{rotY=target;applyFlip()}};anim()}
+  else settle();
+});
+flip.addEventListener('pointercancel',()=>{dragging=false;settle()});
+
+function openDetail(c){
+  current=c;rotY=0;rotX=0;velY=0;applyFlip();
+  $('#dimg').src=c.image_thumb_url||'';$('#dimg').alt=c.character_name+' '+c.card_number;
+  const p=prices[c.card_number];
+  const set=sets.find(s=>s.id===c.set_id);
+  let chart='';
+  if(p){
+    const max=Math.max(p.price_high_cents||0,p.price_avg_cents||0,1);
+    const bar=(label,v)=>`<div class="bar"><span>${label}</span><i style="width:${Math.max(2,(v||0)/max*46)}%"></i><b>${money(v)}</b></div>`;
+    chart=`<div class="bars"><b>Ventas reales recientes</b>${bar('Más baja',p.price_low_cents)}${bar('Promedio',p.price_avg_cents)}${bar('Más alta',p.price_high_cents)}</div>`;
+  }
+  const inColl=coll[c.card_number]||0;
+  $('#panel').innerHTML=`
+    <h2>${c.character_name||''}</h2>
+    <p class="src">${c.card_number} · Rareza ${c.rarity_code||''}${set?' · '+set.id+' '+set.name:''}${c.is_promo?' · Promo':''}</p>
+    ${p?`<p class="big">${money(p.price_avg_cents)}</p>
+    <p class="src">Precio real de mercado: promedio de ${p.sample_size} ventas recientes en NarutoDB (${p.window_start} a ${p.window_end}), actualizado el ${(p.updated_at||'').slice(0,10)}. Última venta: ${money(p.price_last_cents)}.</p>${chart}`
+    :'<p class="big">Sin precio aún</p><p class="src">Todavía no hay ventas registradas de esta carta en NarutoDB.</p>'}
+    <button class="add" id="addBtn">${inColl?'Agregar otra a mi colección (tienes x'+inColl+')':'Agregar a mi colección'}</button>
+    ${inColl?'<button class="add ghost" id="rmBtn">Quitar de mi colección</button>':''}`;
+  $('#addBtn').onclick=()=>{coll[c.card_number]=(coll[c.card_number]||0)+1;saveColl();openDetail(c)};
+  const rm=$('#rmBtn');if(rm)rm.onclick=()=>{delete coll[c.card_number];saveColl();openDetail(c)};
+  $('#detail').classList.add('open');$('#detail').scrollTop=0;document.body.style.overflow='hidden';
+  history.pushState({detail:c.card_number},'','#'+encodeURIComponent(c.card_number));
+}
+function closeDetail(){$('#detail').classList.remove('open');document.body.style.overflow=''}
+$('#back').onclick=()=>{closeDetail();if(location.hash)history.pushState({},'',location.pathname)};
+addEventListener('popstate',()=>{if($('#detail').classList.contains('open'))closeDetail()});
+load();
+</script>
+</body>
+</html>
