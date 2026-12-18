@@ -43,7 +43,7 @@ main{padding:14px 14px 110px;max-width:980px;margin:0 auto}
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}}
 .card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:10px;cursor:pointer;backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.35);transition:transform .18s}
 .card:active{transform:scale(.97)}
-.card img{width:100%;aspect-ratio:240/337;object-fit:cover;border-radius:12px;display:block;background:rgba(255,255,255,.06)}
+.card img{width:100%;aspect-ratio:240/337;object-fit:cover;border-radius:12px;display:block;background:rgba(255,255,255,.06);filter:saturate(1.04) contrast(1.025)}
 .card .nm{font-weight:700;font-size:15px;margin:9px 2px 2px;line-height:1.2}
 .card .cd{color:var(--mut);font-size:12px;margin:0 2px}
 .card .pr{color:var(--acc);font-weight:800;font-size:16px;margin:6px 2px 2px}
@@ -62,12 +62,15 @@ footer a{color:#ffd9a0;font-weight:700;text-decoration:none}
 .stage{perspective:1200px;display:flex;justify-content:center;padding:26px 0 8px;touch-action:none}
 .flip{position:relative;width:min(320px,82vw);aspect-ratio:240/337;transform-style:preserve-3d;cursor:grab;will-change:transform}
 .face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55)}
-.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.04) contrast(1.025)}
+.face::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.38)}
 .face.backface{transform:rotateY(180deg)}
-.holo{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;
-background:repeating-linear-gradient(115deg,rgba(255,0,128,.35) 0 6%,rgba(255,180,0,.35) 12%,rgba(0,255,170,.35) 20%,rgba(0,140,255,.35) 28%,rgba(160,0,255,.35) 36%,rgba(255,0,128,.35) 44%);
-background-size:220% 220%;background-position:var(--hx,50%) var(--hy,50%);filter:saturate(1.6)}
-.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 300px at var(--gx,50%) var(--gy,40%),rgba(255,255,255,.5),transparent 60%);mix-blend-mode:overlay}
+.holo{position:absolute;inset:-2%;pointer-events:none;mix-blend-mode:soft-light;opacity:var(--holo-opacity,.08);transition:opacity .25s ease;
+background:
+repeating-linear-gradient(112deg,rgba(255,255,255,.10) 0 1px,transparent 1px 5px),
+linear-gradient(112deg,transparent 30%,rgba(125,211,252,.34) 42%,rgba(255,255,255,.52) 49%,rgba(244,114,182,.30) 56%,rgba(253,224,71,.24) 62%,transparent 74%);
+background-size:100% 100%,240% 240%;background-position:0 0,var(--hx,50%) var(--hy,50%)}
+.glare{position:absolute;inset:0;pointer-events:none;opacity:var(--glare-opacity,.16);transition:opacity .25s ease;background:radial-gradient(300px 210px at var(--gx,50%) var(--gy,40%),rgba(255,255,255,.34),rgba(255,255,255,.08) 38%,transparent 68%);mix-blend-mode:screen}
 .hint{text-align:center;color:var(--mut);font-size:13px;margin:8px 0 0}
 .panel{max-width:560px;margin:18px auto 0;padding:20px;border-radius:24px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .panel h2{margin:0 0 4px;font-size:24px}
@@ -120,7 +123,7 @@ background-size:220% 220%;background-position:var(--hx,50%) var(--hy,50%);filter
   <button class="back" id="back">← Atrás</button>
   <div class="stage"><div class="flip" id="flip">
     <div class="face"><img id="dimg" alt="Carta Kayou"><div class="holo"></div><div class="glare"></div></div>
-    <div class="face backface"><img src="card-back.jpg" alt="Reverso de la carta Kayou"><div class="holo"></div><div class="glare"></div></div>
+    <div class="face backface"><img id="dback" src="card-back.jpg" alt="Reverso de la carta Kayou"><div class="holo"></div><div class="glare"></div></div>
   </div></div>
   <p class="hint">Arrastra la carta suavecito para darle vuelta en 3D ✨</p>
   <div class="panel" id="panel"></div>
@@ -133,6 +136,8 @@ const RARITY={'SE':100,'◇SE':99,'BP':95,'◇BP':94,'CR':90,'◇CR':89,'MR':85,
 const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const money=c=>c==null?'—':'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const priceOf=c=>prices[c.card_number]?.price_avg_cents??null;
+const hdFront=c=>{const u=c?.image_front_url||c?.image_thumb_url||'';return u.replace(/-thumb(-v\d+)?(?=\.)/,'-front$1').replace(/_thumb(?=\.)/,'')};
+const hdBack=c=>{const u=c?.image_back_url||'';if(u)return u;const f=hdFront(c);return /-front(-v\d+)?\./.test(f)?f.replace(/-front(-v\d+)?(?=\.)/,'-back'):'card-back.jpg'};
 let coll={}; try{coll=JSON.parse(localStorage.getItem('tcg-kayou-coll')||'{}')}catch(e){coll={}}
 const saveColl=()=>localStorage.setItem('tcg-kayou-coll',JSON.stringify(coll));
 
@@ -170,7 +175,7 @@ function filtered(){
 function cardEl(c){
   const d=document.createElement('div');d.className='card';
   const p=priceOf(c);
-  d.innerHTML=`<img loading="lazy" src="${c.image_thumb_url||''}" alt="${c.character_name} ${c.card_number}">
+  d.innerHTML=`<img loading="lazy" decoding="async" src="${c.image_thumb_url||''}" srcset="${c.image_thumb_url||''} 240w, ${hdFront(c)} 733w" sizes="(max-width:480px) 42vw, 180px" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${c.image_thumb_url||''}'" alt="${c.character_name} ${c.card_number}">
     <p class="nm">${c.character_name||''}</p><p class="cd">${c.card_number}</p>
     <span class="badge">${c.rarity_code||''}</span>
     <p class="pr">${p!=null?money(p):'Sin precio aún'}</p>`;
@@ -213,13 +218,16 @@ function applyFlip(){
   const a=((rotY%360)+360)%360, hx=50+Math.sin(rotY*Math.PI/180)*55, hy=50-rotX*2.2;
   flip.style.setProperty('--hx',hx+'%');flip.style.setProperty('--hy',hy+'%');
   flip.style.setProperty('--gx',hx+'%');flip.style.setProperty('--gy',Math.max(5,Math.min(95,hy))+'%');
+  const tilt=Math.min(1,Math.abs(Math.sin(rotY*Math.PI/180))*.75+Math.abs(rotX)/70);
+  flip.style.setProperty('--holo-opacity',(0.07+tilt*0.20).toFixed(3));
+  flip.style.setProperty('--glare-opacity',(0.10+tilt*0.16).toFixed(3));
 }
 function settle(){
   cancelAnimationFrame(raf);
   const step=()=>{
     if(dragging)return;
-    rotY+=velY;velY*=0.94;rotX*=0.92;
-    if(Math.abs(velY)<0.35){const target=Math.round(rotY/180)*180;rotY+=(target-rotY)*0.12;if(Math.abs(target-rotY)<0.2){rotY=target;applyFlip();return}}
+    rotY+=velY;velY*=0.90;rotX*=0.90;
+    if(Math.abs(velY)<0.22){const target=Math.round(rotY/180)*180;rotY+=(target-rotY)*0.065;if(Math.abs(target-rotY)<0.15){rotY=target;applyFlip();return}}
     applyFlip();raf=requestAnimationFrame(step);
   };raf=requestAnimationFrame(step);
 }
@@ -227,18 +235,27 @@ flip.addEventListener('pointerdown',e=>{dragging=true;moved=0;lastX=e.clientX;la
 flip.addEventListener('pointermove',e=>{
   if(!dragging)return;
   const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
-  rotY+=dx*0.55;rotX=Math.max(-28,Math.min(28,rotX-dy*0.35));velY=dx*0.55;applyFlip();
+  const stepY=dx*0.27;rotY+=stepY;rotX=Math.max(-17,Math.min(17,rotX-dy*0.16));velY=Math.max(-4.2,Math.min(4.2,velY*0.68+stepY*0.32));applyFlip();
 });
 flip.addEventListener('pointerup',()=>{
   dragging=false;
-  if(moved<6){const target=(Math.round(rotY/180)+1)*180;const anim=()=>{rotY+=(target-rotY)*0.14;rotX*=0.9;applyFlip();if(Math.abs(target-rotY)>0.3)requestAnimationFrame(anim);else{rotY=target;applyFlip()}};anim()}
+  if(moved<6){const startY=rotY,startX=rotX,target=(Math.round(rotY/180)+1)*180,t0=performance.now(),dur=680;const anim=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;rotY=startY+(target-startY)*e;rotX=startX*(1-e);applyFlip();if(k<1)requestAnimationFrame(anim);else{rotY=target;rotX=0;applyFlip()}};requestAnimationFrame(anim)}
   else settle();
 });
 flip.addEventListener('pointercancel',()=>{dragging=false;settle()});
 
 function openDetail(c){
   current=c;rotY=0;rotX=0;velY=0;applyFlip();
-  $('#dimg').src=c.image_thumb_url||'';$('#dimg').alt=c.character_name+' '+c.card_number;
+  const dimg=$('#dimg'),dback=$('#dback');
+  dimg.onerror=()=>{dimg.onerror=null;dimg.src=c.image_thumb_url||''};
+  dimg.src=hdFront(c);dimg.alt=c.character_name+' '+c.card_number;
+  dback.onerror=()=>{dback.onerror=null;dback.src='card-back.jpg'};
+  dback.src=hdBack(c);
+  fetch(API+'/cards/'+encodeURIComponent(c.card_number)).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d||current!==c)return;
+    if(d.image_front_url){dimg.onerror=()=>{dimg.onerror=null;dimg.src=c.image_thumb_url||''};dimg.src=d.image_front_url}
+    if(d.image_back_url){dback.onerror=()=>{dback.onerror=null;dback.src='card-back.jpg'};dback.src=d.image_back_url}
+  }).catch(()=>{});
   const p=prices[c.card_number];
   const set=sets.find(s=>s.id===c.set_id);
   let chart='';
